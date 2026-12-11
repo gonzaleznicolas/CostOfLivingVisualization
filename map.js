@@ -81,16 +81,16 @@ function drawMap(world_topoJSON_data){
 		.attr('d', mapPath);
 }
 
-function zoomed() {
+function zoomed(event) {
 	mapGroup.selectAll('path')
-		.attr('transform', d3.event.transform);
+		.attr('transform', event.transform);
 	
 	mapSvg.selectAll(".city-circle")
-		.attr('transform', d3.event.transform)
-		.attr('r', 2/Math.sqrt(d3.event.transform.k));
+		.attr('transform', event.transform)
+		.attr('r', 2/Math.sqrt(event.transform.k));
 	
-	g_root.style.setProperty('--selected-radius', `${4/Math.sqrt(d3.event.transform.k)}px`);
-	g_root.style.setProperty('--selected-border-width', `${1/Math.sqrt(d3.event.transform.k)}px`);
+	g_root.style.setProperty('--selected-radius', `${4/Math.sqrt(event.transform.k)}px`);
+	g_root.style.setProperty('--selected-border-width', `${1/Math.sqrt(event.transform.k)}px`);
 }
 
 function refreshPlottedCities(){
@@ -162,17 +162,17 @@ function computeColorScale(){
 		]);
 }
 	
-function onMouseOverCity_Map(d){
+function onMouseOverCity_Map(event, d){
 	d3.select(this).classed("mouseover", true);
 	$.publish("mouseOverCity", d);
 }
 
-function onMouseOutOfCity_Map(d){
+function onMouseOutOfCity_Map(event, d){
 	d3.select(this).classed("mouseover", false);
 	$.publish("mouseOutOfCity", d);
 }
 
-function onClickCity(d){
+function onClickCity(event, d){
 	let thisCity = d3.select(this);
 	if (thisCity.classed("selected")){
 		$.publish("cityDeselected", d);
